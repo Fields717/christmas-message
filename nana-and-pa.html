@@ -43,7 +43,7 @@ audio { display:none; }
   <div class="rule"></div>
   <p class="message">Press the button below to hear a special Christmas message made just for you.</p>
   <audio id="lilyAudio" preload="metadata">
-    <source src="lily-message.mp3" type="audio/mpeg">
+    <source src="nana-and-pa.mp3" type="audio/mpeg">
     Your browser does not support audio playback.
   </audio>
   <button id="playButton" type="button">▶ &nbsp; Play Lily's Message</button>
@@ -63,7 +63,7 @@ button.addEventListener('click', async () => {
       button.textContent = 'Ⅱ  Pause Message';
       status.textContent = 'Playing Lily’s Christmas message…';
     } catch (error) {
-      status.textContent = 'Could not play the recording. Check that lily-message.mp3 is uploaded beside this page.';
+      status.textContent = 'Could not play the recording. Check that nana-and-pa.mp3 is uploaded beside this page.';
     }
   } else {
     audio.pause();
