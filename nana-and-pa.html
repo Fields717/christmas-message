@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf6ed">
+<title>Nana and Pa — A Christmas Message from Lily</title>
+<style>
+:root { --red:#a52327; --green:#244b35; --gold:#bd8a35; --cream:#fbf6ed; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px 16px;
+  color:#3d332b; background:radial-gradient(circle at top,#fffdf8,var(--cream) 72%);
+  font-family:Georgia,"Times New Roman",serif; }
+.card { width:min(100%,560px); text-align:center; padding:clamp(30px,7vw,58px) clamp(22px,6vw,48px);
+  border:2px solid var(--red); outline:1px solid var(--gold); outline-offset:6px;
+  background:rgba(255,255,255,.55); box-shadow:0 12px 40px rgba(66,42,25,.10); }
+.sprig { color:var(--green); font-size:25px; letter-spacing:8px; }
+.eyebrow { margin:18px 0 8px; color:var(--gold); text-transform:uppercase;
+  letter-spacing:.22em; font:600 11px/1.5 Arial,sans-serif; }
+h1 { margin:0; color:var(--red); font-size:clamp(42px,10vw,66px); line-height:1.04; font-weight:normal; }
+h2 { margin:14px 0 0; color:var(--green); font-size:clamp(30px,7vw,43px); font-weight:normal; font-style:italic; }
+.love { margin:17px 0 26px; color:var(--red); font-size:25px; font-style:italic; }
+.rule { width:100px; height:1px; margin:0 auto 24px; background:var(--gold); }
+.message { margin:0 auto 22px; max-width:360px; font-size:18px; line-height:1.6; }
+button { border:0; border-radius:999px; background:var(--red); color:white; cursor:pointer;
+  padding:16px 28px; min-width:220px; font:600 15px Arial,sans-serif; letter-spacing:.03em;
+  box-shadow:0 5px 0 #75191d; }
+button:hover { background:#861c21; }
+button:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+audio { display:none; }
+.hint { margin:16px 0 0; color:#75695e; font:12px/1.5 Arial,sans-serif; }
+.signature { margin:30px 0 0; color:var(--green); font-size:23px; font-style:italic; }
+.heart { color:var(--red); font-size:23px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="sprig" aria-hidden="true">✦ ❧ ✦</div>
+  <p class="eyebrow">A little Christmas surprise</p>
+  <h1>Merry<br>Christmas</h1>
+  <h2>Nana and Pa</h2>
+  <p class="love">I love you <span class="heart" aria-hidden="true">♥</span></p>
+  <div class="rule"></div>
+  <p class="message">Press the button below to hear a special Christmas message made just for you.</p>
+  <audio id="lilyAudio" preload="metadata">
+    <source src="lily-message.mp3" type="audio/mpeg">
+    Your browser does not support audio playback.
+  </audio>
+  <button id="playButton" type="button">▶ &nbsp; Play Lily's Message</button>
+  <p class="hint" id="status" aria-live="polite">Tap to hear a special message from Lily.</p>
+  <p class="signature">With love, Lily <span class="heart" aria-hidden="true">♥</span></p>
+  <div class="sprig" aria-hidden="true" style="margin-top:24px">✦ ❧ ✦</div>
+</main>
+<script>
+const audio = document.getElementById('lilyAudio');
+const button = document.getElementById('playButton');
+const status = document.getElementById('status');
+
+button.addEventListener('click', async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      button.textContent = 'Ⅱ  Pause Message';
+      status.textContent = 'Playing Lily’s Christmas message…';
+    } catch (error) {
+      status.textContent = 'Could not play the recording. Check that lily-message.mp3 is uploaded beside this page.';
+    }
+  } else {
+    audio.pause();
+    button.textContent = "▶  Play Lily's Message";
+    status.textContent = 'Message paused.';
+  }
+});
+audio.addEventListener('ended', () => {
+  button.textContent = "▶  Play Lily's Message";
+  status.textContent = 'Merry Christmas!';
+});
+</script>
+</body>
+</html>
